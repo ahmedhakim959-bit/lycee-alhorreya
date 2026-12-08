@@ -515,7 +515,7 @@ html.dlg-lock,html.dlg-lock body{overflow:hidden;}
   <button class="sidebar-toggle" onclick="toggleSidebar()" title="طي/فتح القائمة الجانبية">☰</button>
   <div><div class="h-title">مدارس <span>ليسيه الحريه</span></div></div>
   <div class="h-yr">إدارة وسط – الإسكندرية | 2026/2027</div>
-  <span id="appVersion" style="font-size:.58rem;color:rgba(255,255,255,.25);margin-right:4px">v18.05</span><!-- 20260629-123412 -->
+  <span id="appVersion" style="font-size:.58rem;color:rgba(255,255,255,.25);margin-right:4px">v18.06</span><!-- 20260629-123412 -->
   <div class="app-shell-toolswrap" style="position:relative;margin-right:auto;">
     <button onclick="toggleHeaderMenu(event)" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-family:Cairo,sans-serif;font-size:8pt;cursor:pointer;display:flex;align-items:center;gap:5px" title="أدوات النظام">⚙️ أدوات <span style="font-size:.7em">▾</span></button>
     <div id="headerToolsMenu" style="display:none;position:absolute;left:0;top:100%;margin-top:6px;z-index:600;
@@ -6704,21 +6704,32 @@ function _buildBudgetData(){
   const result=[];
 
   // ── تحديد المرحلة الأساسية لكل معلم عالمياً (لمنع التسكين في مرحلتين) ──
-  // كل معلم يُحتسب في عدد المعلمين لمرحلة واحدة فقط: الأعلى حصصاً
+  // كل معلم يُحتسب في عدد المعلمين لمرحلة واحدة فقط: نفس المرحلة اللي نصابه القانوني محسوب عليها
+  // (القسم الأساسي لو متحدد يدوي، وإلا المرحلة الأعلى في مجموع الحصص، وعند التعادل الأعلى مرحلة).
+  // لو القسم الأساسي في مرحلة مالوش فيها حصص، يُحتسب في المرحلة اللي فيها أغلب حصصه.
   const _teacherPrimaryStage=new Map();
   S.teachers.forEach(t=>{
     if(isDeficitTeacher(t)) return;
-    let maxHrs=0, primStageKey=null;
+    const hrsByStage={};
     (t.assignments||[]).forEach(a=>{
       if(!(a.classes>0)) return;
       const dsk=_deptStage(a.dept);
       const stg=STAGES.find(s=>s.stageKeys.includes(dsk));
       if(!stg) return;
       const sub=(S.subjects[a.dept]||[]).find(s=>subjMatch(s.name,a.subject));
-      const hrs=(sub?.weekly||0)*a.classes;
-      if(hrs>maxHrs||!primStageKey){maxHrs=hrs;primStageKey=stg.key;}
+      hrsByStage[stg.key]=(hrsByStage[stg.key]||0)+(sub?.weekly||0)*a.classes;
     });
-    if(primStageKey) _teacherPrimaryStage.set(t.name,primStageKey);
+    if(!Object.keys(hrsByStage).length) return;
+    const lvl=t.primaryDept?getDeptLevel(t.primaryDept):getDominantLevel(t);
+    let primStageKey=(STAGES.find(s=>s.level===lvl)||{}).key;
+    if(!(primStageKey in hrsByStage)){
+      primStageKey=null;
+      STAGES.forEach(s=>{ // STAGES مرتبة من الأدنى للأعلى، فالتعادل يروح للأعلى
+        if(!(s.key in hrsByStage)) return;
+        if(primStageKey===null||hrsByStage[s.key]>=hrsByStage[primStageKey]) primStageKey=s.key;
+      });
+    }
+    _teacherPrimaryStage.set(t.name,primStageKey);
   });
 
   STAGES.forEach(stage=>{
@@ -6738,18 +6749,19 @@ function _buildBudgetData(){
       if(n) clsPerDept[d]=n;
     });
 
-    // ── المادة الأساسية لكل معلم (للعدد فقط) ──
+    // ── المادة الأساسية لكل معلم (للعدد فقط): الأكثر حصصاً داخل المرحلة، وعند التعادل الأولى ──
     const teacherPrimary=new Map();
     S.teachers.forEach(t=>{
       if(isDeficitTeacher(t)) return;
-      let maxHrs=0,primSubj=null;
+      const hrsBySubj=new Map();
       (t.assignments||[]).forEach(a=>{
         if(!depts.includes(a.dept)||(a.classes||0)<=0) return;
         const ms=allSubjs.find(s=>subjMatch(s,a.subject)); if(!ms) return;
         const sub=(S.subjects[a.dept]||[]).find(s=>subjMatch(s.name,a.subject));
-        const hrs=(sub?.weekly||0)*a.classes;
-        if(hrs>maxHrs||!primSubj){maxHrs=hrs;primSubj=ms;}
+        hrsBySubj.set(ms,(hrsBySubj.get(ms)||0)+(sub?.weekly||0)*a.classes);
       });
+      let primSubj=null;
+      hrsBySubj.forEach((h,ms)=>{ if(primSubj===null||h>hrsBySubj.get(primSubj)) primSubj=ms; });
       if(primSubj) teacherPrimary.set(t.name,primSubj);
     });
 
