@@ -1,5 +1,5 @@
-// SW v18.06
-const CACHE = 'lycee-v18.06';
+// SW v18.07
+const CACHE = 'lycee-v18.07';
 
 self.addEventListener('install', e => {
   self.skipWaiting();

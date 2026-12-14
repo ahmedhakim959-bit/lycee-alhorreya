@@ -27,10 +27,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="ليسيه الحريه">
-<meta name="theme-color" content="#0d1b2a">
-<meta name="description" content="نظام توزيع الأعباء التدريسية – مدارس ليسيه الحريه">
-<title>مدارس ليسيه الحريه – توزيع الأعباء التدريسية</title>
+<meta name="apple-mobile-web-app-title" content="ليسيه الحرية">
+<meta name="theme-color" content="#ffffff">
+<meta name="description" content="نظام توزيع الأعباء التدريسية – مدارس ليسيه الحرية">
+<title>مدارس ليسيه الحرية – توزيع الأعباء التدريسية</title>
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Tajawal:wght@200;300;400;500;700;900&display=swap" rel="stylesheet">
@@ -488,22 +488,173 @@ html.dlg-lock,html.dlg-lock body{overflow:hidden;}
   padding:8px 14px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;font-size:.82rem;font-weight:700;}
 @media print{#archiveViewBanner{display:none!important}}
 </style>
+<style id="theme-c">
+/* ══ التصميم الجديد (ج): أبيض نظيف، أسود للأزرار الأساسية، أخضر للحالة السليمة ══
+   طبقة فوق التنسيق القديم: الأسماء والـ id زي ما هي، فمفيش سطر JS اتغير. */
+:root{
+  --ink:#0a0a0a;--paper:#ffffff;--cream:#e5e7eb;
+  --gold:#b45309;--gold2:#d97706;--gold3:#fef3e2;
+  --blue:#3772cf;--blue2:#3772cf;--blue3:#eaf1fb;
+  --green:#00a37d;--green2:#00b48a;--green3:#e6f8f3;
+  --red:#dc2626;--red2:#dc2626;--red3:#fdecec;
+  --purple:#6d28d9;--purple2:#7c3aed;
+  --sh:rgba(10,10,10,.06);
+  --c-body:#374151;--c-mute:#6b7280;--c-faint:#9ca3af;--c-soft:#f9fafb;
+  --c-green:#00b48a;--c-green-bg:#e6f8f3;--c-amber:#b45309;--c-amber-bg:#fef3e2;
+}
+body,button,input,select,textarea{font-family:'Cairo',sans-serif;}
+body{background:#fff;color:var(--ink);background-image:none;}
+.ic{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+h1,h2,h3,.card-head h2,.modal-head h3,.h-title,.login-card h1,.stat .sv,.res-card .rv,.dv{font-family:'Cairo',sans-serif !important;}
+
+/* شاشة الدخول */
+#loginScreen{background:linear-gradient(180deg,#eaf4fb 0%,#f8f4ec 55%,#ffffff 100%);}
+.login-card{background:#fff;backdrop-filter:none;border:1px solid var(--cream);border-radius:24px;
+  box-shadow:0 1px 2px rgba(10,10,10,.04),0 12px 40px rgba(10,10,10,.06);padding:44px 38px;}
+.l-logo{background:var(--ink);color:#fff;border-radius:16px;width:60px;height:60px;box-shadow:none;}
+.l-logo .ic{width:30px;height:30px;stroke-width:1.6;}
+.login-card h1{color:var(--ink);font-size:1.5rem;font-weight:800;}
+.login-card p{color:var(--c-mute);}
+.pw-wrap input{background:#fff;border:1px solid var(--cream);color:var(--ink);border-radius:12px;}
+.pw-wrap input::placeholder{color:var(--c-faint);}
+.pw-wrap input:focus{border-color:var(--c-green);box-shadow:0 0 0 4px rgba(0,180,138,.12);}
+.pw-eye{color:var(--c-faint);}.pw-eye:hover{color:var(--ink);}
+.login-btn{background:var(--ink);border-radius:999px;box-shadow:none;}
+.login-btn:hover{background:#262626;box-shadow:none;}
+.login-err{background:#fdecec;border-color:#f8caca;color:#b91c1c;}
+
+/* القائمة الجانبية */
+.app-shell{background:#fff;border-left:1px solid var(--cream);box-shadow:none;}
+header{border-bottom:1px solid var(--cream);}
+.h-logo{background:var(--ink);color:#fff;width:34px;height:34px;border-radius:10px;}
+.h-logo .ic{width:19px;height:19px;}
+.h-title{color:var(--ink);font-weight:800;}.h-title span{color:var(--ink);}
+.h-yr{color:var(--c-mute);}
+#appVersion{color:var(--c-faint) !important;}
+.sidebar-toggle{background:var(--c-soft);color:var(--ink);border:1px solid var(--cream);}
+.sidebar-toggle:hover{background:#f3f4f6;}
+.app-shell-toolswrap>button{border:1px solid var(--cream) !important;background:#fff !important;color:var(--ink) !important;border-radius:999px !important;}
+#globalSearchInput{background:var(--c-soft) !important;border:1px solid var(--cream) !important;color:var(--ink) !important;border-radius:999px !important;padding:8px 14px !important;}
+#globalSearchInput::placeholder{color:var(--c-faint);}
+.nav-btn{color:var(--c-body);border-right:none;font-weight:600;font-size:.84rem;}
+.nav-btn .ic{color:var(--c-faint);}
+.nav-btn:hover{color:var(--ink);background:var(--c-soft);}
+.nav-btn.active{color:var(--ink);background:var(--c-green-bg);font-weight:700;}
+.nav-btn.active .ic{color:var(--c-green);}
+.main{background:linear-gradient(180deg,#eaf4fb 0,#f8f4ec 180px,#fff 340px) no-repeat;}
+
+/* الكروت */
+.card{border:1px solid var(--cream);border-radius:18px;box-shadow:0 1px 2px rgba(10,10,10,.03);}
+.card-head,.card-head[style],.modal-head,.modal-head[style]{background:#fff !important;color:var(--ink) !important;border-bottom:1px solid var(--cream);}
+.card-head h2{font-size:1.05rem;font-weight:800;}
+.card-head p{color:var(--c-mute);opacity:1;}
+.modal-x{background:var(--c-soft);color:var(--ink);border:1px solid var(--cream);border-radius:50%;}
+.modal-x:hover{background:#f3f4f6;}
+.modal-box{border-radius:20px;border:1px solid var(--cream);}
+.modal-ov{background:rgba(10,10,10,.35);}
+.stat,.res-card,.dash-card,.teacher-card,.dept-block{border:1px solid var(--cream);}
+.stat,.res-card{border-radius:16px;}
+.tc-head{background:var(--c-soft);border-bottom:1px solid var(--cream);}
+.tc-num{background:var(--ink);}
+.teacher-card:hover{border-color:#d1d5db;}
+.dept-head{background:var(--c-soft);color:var(--ink);border-bottom:1px solid var(--cream);}
+
+/* الأزرار */
+.btn{border-radius:999px;font-weight:700;}
+.btn-gold{background:var(--ink);color:#fff;box-shadow:none;}
+.btn-gold:hover{background:#262626;transform:none;}
+.btn-green{background:var(--c-green);color:#fff;box-shadow:none;}
+.btn-green:hover{background:#00a37d;transform:none;}
+.btn-ghost{background:#fff;color:var(--ink);border:1px solid var(--cream);}
+.btn-ghost:hover{background:var(--c-soft);}
+.card-head .btn-ghost{background:#fff !important;color:var(--ink) !important;border:1px solid var(--cream) !important;}
+.btn-del{background:#fff;border:1px solid #f8caca;color:#dc2626;}
+.btn-del:hover{background:#fdecec;}
+
+/* الحقول والجداول */
+input[type=text],input[type=number],input[type=password],select,textarea,.chips-wrap{border:1px solid var(--cream);border-radius:10px;background:#fff;}
+input:focus,select:focus,textarea:focus,.chips-wrap:focus-within{border-color:var(--c-green);box-shadow:0 0 0 4px rgba(0,180,138,.12);}
+.chip{background:var(--ink);}
+.subj-row,.assign-row{background:var(--c-soft);border:1px solid var(--cream);}
+.tbl-wrap{border-radius:14px;border:1px solid var(--cream);}
+.tbl th{background:var(--c-soft);color:var(--c-mute);font-weight:700;border-bottom:1px solid var(--cream);}
+.tbl tr:hover td{background:var(--c-soft);}
+.toast{background:var(--ink);border-radius:999px;}
+
+/* لوحة التحكم: رقم جنب أيقونة */
+.dash-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}
+.dash-card{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;
+  text-align:right;padding:14px 16px;border-radius:16px;box-shadow:none;}
+.dash-card:hover{transform:none;box-shadow:0 8px 24px rgba(0,212,164,.08);}
+.dash-icon{grid-row:1/3;width:36px;height:36px;border-radius:10px;margin:0;font-size:1rem;}
+.dash-icon .ic{width:19px;height:19px;}
+.dash-card .dv{font-size:1.45rem;font-weight:800;line-height:1.1;}
+.dash-card .dl{font-size:.74rem;color:var(--c-mute);margin:0;}
+.prog-wrap{background:#f3f4f6;border-radius:999px;height:8px;}
+.prog-bar{border-radius:999px;}
+
+@media (max-width:880px){
+  .app-shell{border-left:none;background:transparent;}
+  header{background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--cream);box-shadow:none;}
+  .nav{background:#fff;border-top:none;border-bottom:1px solid var(--cream);padding:8px 12px;gap:6px;}
+  .nav-btn{border-bottom:none;border-radius:999px;padding:7px 14px;border:1px solid var(--cream);background:#fff;}
+  .nav-btn:hover{color:var(--ink);background:var(--c-soft);}
+  .nav-btn.active{background:var(--ink);color:#fff;border-color:var(--ink);}
+  .nav-btn.active .ic{color:#fff;}
+  .main{background:none;}
+  body{background:linear-gradient(180deg,#eaf4fb 0,#f8f4ec 180px,#fff 340px) no-repeat;}
+  .mobile-bottom-nav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));background:#fff;
+    border:1px solid var(--cream);border-radius:22px;box-shadow:0 10px 30px rgba(10,10,10,.10);padding:6px;}
+  .mobile-bottom-nav .mbn-btn{color:var(--c-faint);border-radius:16px;padding:6px 2px;border:none;background:none;}
+  .mobile-bottom-nav .mbn-btn .ic{width:21px;height:21px;}
+  .mobile-bottom-nav .mbn-btn span{color:var(--c-mute);font-size:.64rem;}
+  .mobile-bottom-nav .mbn-btn.active{background:var(--c-green-bg);color:var(--c-green);}
+  .mobile-bottom-nav .mbn-btn.active span{color:var(--ink);font-weight:700;}
+  .dash-grid{grid-template-columns:1fr 1fr;}
+}
+@media print{.main{background:none;}}
+</style>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M3 10.5 12 5l9 5.5"/><path d="M5 10v9h14v-9"/><path d="M10 19v-4.5h4V19"/><circle cx="12" cy="10.5" r="1.6"/><path d="M2 19h20"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.6a3.5 3.5 0 0 1 0 6.8M18 14.8c2 .7 3.2 2.4 3.6 5.2"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12.5 2.8 2.8L16.5 9.5"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h8"/></symbol>
+<symbol id="i-badge" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="2.5"/><path d="M8 17c.8-1.8 2.2-2.7 4-2.7s3.2.9 4 2.7"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></symbol>
+<symbol id="i-door" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><circle cx="15" cy="12" r="1"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+<symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></symbol>
+<symbol id="i-building" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+<symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+<symbol id="i-save" viewBox="0 0 24 24"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7M8 21v-7h8v7"/></symbol>
+<symbol id="i-print" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 17H4v-7h16v7h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+<symbol id="i-archive" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v11h14V9M10 13h4"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+<symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20L12 3z"/><path d="M12 10v4M12 17h.01"/></symbol>
+<symbol id="i-list" viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+<symbol id="i-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M5 20h14M5 8h14M7 8l-3 7h6L7 8zM17 8l-3 7h6l-3-7z"/></symbol>
+</svg>
 
 <!-- LOGIN -->
 <div id="loginScreen">
   <div class="login-card">
-    <div class="l-logo">🏫</div>
-    <h1>مدارس ليسيه الحريه</h1>
+    <div class="l-logo"><svg class="ic"><use href="#i-school"/></svg></div>
+    <h1>مدارس ليسيه الحرية</h1>
     <p>إدارة وسط التعليمية – الإسكندرية<br>نظام توزيع الأعباء التدريسية 2026/2027</p>
     <div class="login-err" id="loginErr">❌ كلمة المرور غير صحيحة</div>
     <div class="pw-wrap">
       <input type="password" id="pwInput" placeholder="كلمة المرور" onkeydown="if(event.key==='Enter')doLogin()"/>
       <button class="pw-eye" onclick="togglePw()">👁</button>
     </div>
-    <button class="login-btn" onclick="doLogin()">دخول ←</button>
+    <button class="login-btn" onclick="doLogin()">دخول</button>
   </div>
 </div>
 
@@ -511,11 +662,11 @@ html.dlg-lock,html.dlg-lock body{overflow:hidden;}
 <div id="app">
 <div class="app-shell" id="appShell">
 <header>
-  <div class="h-logo">🏫</div>
+  <div class="h-logo"><svg class="ic"><use href="#i-school"/></svg></div>
   <button class="sidebar-toggle" onclick="toggleSidebar()" title="طي/فتح القائمة الجانبية">☰</button>
-  <div><div class="h-title">مدارس <span>ليسيه الحريه</span></div></div>
+  <div><div class="h-title">مدارس <span>ليسيه الحرية</span></div></div>
   <div class="h-yr">إدارة وسط – الإسكندرية | 2026/2027</div>
-  <span id="appVersion" style="font-size:.58rem;color:rgba(255,255,255,.25);margin-right:4px">v18.06</span><!-- 20260629-123412 -->
+  <span id="appVersion" style="font-size:.58rem;color:rgba(255,255,255,.25);margin-right:4px">v18.07</span><!-- 20260629-123412 -->
   <div class="app-shell-toolswrap" style="position:relative;margin-right:auto;">
     <button onclick="toggleHeaderMenu(event)" style="padding:5px 12px;border-radius:6px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);color:#fff;font-family:Cairo,sans-serif;font-size:8pt;cursor:pointer;display:flex;align-items:center;gap:5px" title="أدوات النظام">⚙️ أدوات <span style="font-size:.7em">▾</span></button>
     <div id="headerToolsMenu" style="display:none;position:absolute;left:0;top:100%;margin-top:6px;z-index:600;
@@ -538,27 +689,27 @@ html.dlg-lock,html.dlg-lock body{overflow:hidden;}
   </div>
 </header>
 <div class="nav" id="navBar">
-  <button class="nav-btn active" onclick="showPage('setup',this)">⚙️ الإعداد</button>
-  <button class="nav-btn" onclick="showPage('teachers',this)">👩‍🏫 المعلمون</button>
-  <button class="nav-btn" onclick="showPage('results',this)">📊 النتائج</button>
-  <button class="nav-btn" onclick="showPage('subject',this)">🔍 تجميع مادة</button>
-  <button class="nav-btn" onclick="showPage('dashboard',this)">🏠 لوحة التحكم</button>
-  <button class="nav-btn" onclick="showPage('quota',this)">⚠️ كشف النصاب</button>
-  <button class="nav-btn" onclick="showPage('deficit',this)" id="deficitNavBtn">🔴 كشف العجز</button>
-  <button class="nav-btn" onclick="showPage('budget',this)">📊 بيان العجز والزيادة</button>
-  <button class="nav-btn" onclick="showPage('staff',this)">🏢 الأقسام الإدارية</button>
-  <button class="nav-btn" onclick="showPage('log',this)">📋 السجل</button>
-  <button class="nav-btn" onclick="showPage('lessonGrid',this);if(!TT.lgDept)TT.lgDept=(S.departments||[])[0]||'';setTimeout(ttBuildLessonGridPage,100)">📋 Grid</button>
-        <button class="nav-btn" onclick="showPage('timetable',this)">🗓️ الجداول</button>
+  <button class="nav-btn active" onclick="showPage('setup',this)"><svg class="ic"><use href="#i-gear"/></svg>الإعداد</button>
+  <button class="nav-btn" onclick="showPage('teachers',this)"><svg class="ic"><use href="#i-users"/></svg>المعلمون</button>
+  <button class="nav-btn" onclick="showPage('results',this)"><svg class="ic"><use href="#i-chart"/></svg>النتائج</button>
+  <button class="nav-btn" onclick="showPage('subject',this)"><svg class="ic"><use href="#i-search"/></svg>تجميع مادة</button>
+  <button class="nav-btn" onclick="showPage('dashboard',this)"><svg class="ic"><use href="#i-home"/></svg>لوحة التحكم</button>
+  <button class="nav-btn" onclick="showPage('quota',this)"><svg class="ic"><use href="#i-alert"/></svg>كشف النصاب</button>
+  <button class="nav-btn" onclick="showPage('deficit',this)" id="deficitNavBtn"><svg class="ic"><use href="#i-down"/></svg>كشف العجز</button>
+  <button class="nav-btn" onclick="showPage('budget',this)"><svg class="ic"><use href="#i-scale"/></svg>بيان العجز والزيادة</button>
+  <button class="nav-btn" onclick="showPage('staff',this)"><svg class="ic"><use href="#i-building"/></svg>الأقسام الإدارية</button>
+  <button class="nav-btn" onclick="showPage('log',this)"><svg class="ic"><use href="#i-list"/></svg>السجل</button>
+  <button class="nav-btn" onclick="showPage('lessonGrid',this);if(!TT.lgDept)TT.lgDept=(S.departments||[])[0]||'';setTimeout(ttBuildLessonGridPage,100)"><svg class="ic"><use href="#i-grid"/></svg>Grid</button>
+        <button class="nav-btn" onclick="showPage('timetable',this)"><svg class="ic"><use href="#i-cal"/></svg>الجداول</button>
 </div>
 </div><!-- /app-shell -->
 <!-- شريط تنقل سفلي — يظهر بس على الموبايل (media query تحت) لأسهل وصول بالإبهام -->
 <nav class="mobile-bottom-nav">
-  <button class="nav-btn mbn-btn" onclick="showPage('dashboard',this)">🏠<span>الرئيسية</span></button>
-  <button class="nav-btn mbn-btn" onclick="showPage('teachers',this)">👩‍🏫<span>المعلمون</span></button>
-  <button class="nav-btn mbn-btn" onclick="showPage('staff',this)">🏢<span>الأقسام</span></button>
-  <button class="nav-btn mbn-btn" onclick="showPage('timetable',this)">🗓️<span>الجداول</span></button>
-  <button class="nav-btn mbn-btn active" onclick="showPage('setup',this)">⚙️<span>الإعداد</span></button>
+  <button class="nav-btn mbn-btn" onclick="showPage('dashboard',this)"><svg class="ic"><use href="#i-home"/></svg><span>الرئيسية</span></button>
+  <button class="nav-btn mbn-btn" onclick="showPage('teachers',this)"><svg class="ic"><use href="#i-users"/></svg><span>المعلمون</span></button>
+  <button class="nav-btn mbn-btn" onclick="showPage('staff',this)"><svg class="ic"><use href="#i-building"/></svg><span>الأقسام</span></button>
+  <button class="nav-btn mbn-btn" onclick="showPage('timetable',this)"><svg class="ic"><use href="#i-cal"/></svg><span>الجداول</span></button>
+  <button class="nav-btn mbn-btn active" onclick="showPage('setup',this)"><svg class="ic"><use href="#i-gear"/></svg><span>الإعداد</span></button>
 </nav>
 <div class="main">
 
@@ -3089,14 +3240,14 @@ function buildDashboard(){
     <div style="font-size:.78rem;color:#6b5300;line-height:1.9;">${anomalies.map(a=>`• ${a}`).join('<br>')}</div>
   </div>`:'';
   html+=`<div class="dash-grid">
-    <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue)">👥</div><div class="dv" style="color:var(--blue)">${total}</div><div class="dl">إجمالي المعلمين</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#e6f7ec;color:var(--green)">✅</div><div class="dv" style="color:var(--green)">${complete}</div><div class="dl">مكتمل النصاب</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#fdeaea;color:var(--red2)">⚠️</div><div class="dv" style="color:var(--red2)">${deficit}</div><div class="dl">ناقص النصاب</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue2)">➕</div><div class="dv" style="color:var(--blue2)">${excess}</div><div class="dl">زائد النصاب</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#fdf3e0;color:var(--gold)">🗂️</div><div class="dv" style="color:var(--gold)">${deputies}</div><div class="dl">وكلاء</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#f2e8fb;color:#6a1b9a">🎓</div><div class="dv" style="color:#6a1b9a">${specialists}</div><div class="dl">بدون نصاب</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:${subjsWithUncov>0?'#fdf3e0':'#e6f7ec'};color:${subjsWithUncov>0?'#856404':'var(--green)'}">📚</div><div class="dv" style="color:${subjsWithUncov>0?'#856404':'var(--green)'}">${subjsWithUncov}</div><div class="dl">مواد بفصول غير مغطاة</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:${totalUncovClasses>0?'#fdf3e0':'#e6f7ec'};color:${totalUncovClasses>0?'#856404':'var(--green)'}">🏫</div><div class="dv" style="color:${totalUncovClasses>0?'#856404':'var(--green)'}">${totalUncovClasses}</div><div class="dl">إجمالي الفصول الغير مغطاة</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue)"><svg class="ic"><use href="#i-users"/></svg></div><div class="dv" style="color:var(--blue)">${total}</div><div class="dl">إجمالي المعلمين</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#e6f7ec;color:var(--green)"><svg class="ic"><use href="#i-check"/></svg></div><div class="dv" style="color:var(--green)">${complete}</div><div class="dl">مكتمل النصاب</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#fdeaea;color:var(--red2)"><svg class="ic"><use href="#i-down"/></svg></div><div class="dv" style="color:var(--red2)">${deficit}</div><div class="dl">ناقص النصاب</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue2)"><svg class="ic"><use href="#i-up"/></svg></div><div class="dv" style="color:var(--blue2)">${excess}</div><div class="dl">زائد النصاب</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#fdf3e0;color:var(--gold)"><svg class="ic"><use href="#i-badge"/></svg></div><div class="dv" style="color:var(--gold)">${deputies}</div><div class="dl">وكلاء</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#f2e8fb;color:#6a1b9a"><svg class="ic"><use href="#i-minus"/></svg></div><div class="dv" style="color:#6a1b9a">${specialists}</div><div class="dl">بدون نصاب</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:${subjsWithUncov>0?'#fdf3e0':'#e6f7ec'};color:${subjsWithUncov>0?'#856404':'var(--green)'}"><svg class="ic"><use href="#i-book"/></svg></div><div class="dv" style="color:${subjsWithUncov>0?'#856404':'var(--green)'}">${subjsWithUncov}</div><div class="dl">مواد بفصول غير مغطاة</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:${totalUncovClasses>0?'#fdf3e0':'#e6f7ec'};color:${totalUncovClasses>0?'#856404':'var(--green)'}"><svg class="ic"><use href="#i-door"/></svg></div><div class="dv" style="color:${totalUncovClasses>0?'#856404':'var(--green)'}">${totalUncovClasses}</div><div class="dl">إجمالي الفصول الغير مغطاة</div></div>
   </div>`;
 
   // رسوم بيانية حقيقية — حالة النصاب + نسبة التغطية حسب القسم
@@ -3573,10 +3724,10 @@ function buildQuotaPage(){
   const noQuota=teachers.filter(t=>t._diff===null);
 
   let html=`<div class="dash-grid">
-    <div class="dash-card"><div class="dash-icon" style="background:#fdeaea;color:var(--red2)">⬇</div><div class="dv" style="color:var(--red2)">${deficit.length}</div><div class="dl">ناقص النصاب</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue)">⬆</div><div class="dv" style="color:var(--blue)">${excess.length}</div><div class="dl">زائد النصاب</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#e6f7ec;color:var(--green)">✅</div><div class="dv" style="color:var(--green)">${complete.length}</div><div class="dl">مكتمل</div></div>
-    <div class="dash-card"><div class="dash-icon" style="background:#f1f5f9;color:#888">⭕</div><div class="dv" style="color:#888">${noQuota.length}</div><div class="dl">بدون نصاب</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#fdeaea;color:var(--red2)"><svg class="ic"><use href="#i-down"/></svg></div><div class="dv" style="color:var(--red2)">${deficit.length}</div><div class="dl">ناقص النصاب</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue)"><svg class="ic"><use href="#i-up"/></svg></div><div class="dv" style="color:var(--blue)">${excess.length}</div><div class="dl">زائد النصاب</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#e6f7ec;color:var(--green)"><svg class="ic"><use href="#i-check"/></svg></div><div class="dv" style="color:var(--green)">${complete.length}</div><div class="dl">مكتمل</div></div>
+    <div class="dash-card"><div class="dash-icon" style="background:#f1f5f9;color:#888"><svg class="ic"><use href="#i-minus"/></svg></div><div class="dv" style="color:#888">${noQuota.length}</div><div class="dl">بدون نصاب</div></div>
   </div>`;
 
   html+=`<div class="tbl-wrap"><table class="tbl"><thead><tr>
@@ -3646,8 +3797,8 @@ function showTeacherReport(idx){
     <div class="dash-grid u-mb14">
       <div class="dash-card"><div class="dv" style="font-size:1rem">${t.degree}</div><div class="dl">الدرجة الوظيفية</div></div>
       <div class="dash-card"><div class="dv" style="font-size:1rem">${lvl}${primaryLabel}</div><div class="dl">المرحلة الأساسية</div></div>
-      <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue)">📜</div><div class="dv" style="color:var(--blue)">${legal!=null?fmtH(legal):'—'}</div><div class="dl">النصاب القانوني</div></div>
-      <div class="dash-card"><div class="dash-icon" style="background:#e6f7ec;color:var(--green)">📊</div><div class="dv" style="color:var(--green)">${fmtH(actual)}</div><div class="dl">إجمالي حصصه</div></div>
+      <div class="dash-card"><div class="dash-icon" style="background:#e8f0fe;color:var(--blue)"><svg class="ic"><use href="#i-archive"/></svg></div><div class="dv" style="color:var(--blue)">${legal!=null?fmtH(legal):'—'}</div><div class="dl">النصاب القانوني</div></div>
+      <div class="dash-card"><div class="dash-icon" style="background:#e6f7ec;color:var(--green)"><svg class="ic"><use href="#i-chart"/></svg></div><div class="dv" style="color:var(--green)">${fmtH(actual)}</div><div class="dl">إجمالي حصصه</div></div>
       <div class="dash-card" style="grid-column:span 2"><div class="dv" style="color:${diffColor};font-size:1rem">${diffTxt}</div><div class="dl">الحالة</div></div>
     </div>
     ${rows?`<div class="tbl-wrap"><table class="tbl">
@@ -3732,7 +3883,7 @@ function _wrapPrintHtml(title,bodyHtml,dateStr){
 <html dir="rtl" lang="ar">
 <head>
 <meta charset="UTF-8">
-<title>تقرير ${title} – مدارس ليسيه الحريه</title>
+<title>تقرير ${title} – مدارس ليسيه الحرية</title>
 <style>
   @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap');
   *{box-sizing:border-box;margin:0;padding:0;}
@@ -3788,7 +3939,7 @@ function _wrapPrintHtml(title,bodyHtml,dateStr){
 ${bodyHtml}
 
 <div class="report-footer">
-  <span>مدارس ليسيه الحريه</span>
+  <span>مدارس ليسيه الحرية</span>
   <span>توزيع الأعباء التدريسية 2025/2026</span>
   <span>${dateStr}</span>
 </div>
@@ -3915,7 +4066,7 @@ function _buildDeptReportBody(dept,opts,dateStr){
 
   return `
 <div class="report-header">
-  <h1>مدارس ليسيه الحريه – إدارة وسط التعليمية – الإسكندرية</h1>
+  <h1>مدارس ليسيه الحرية – إدارة وسط التعليمية – الإسكندرية</h1>
   <h2>تقرير توزيع الأعباء التدريسية | ${dept}</h2>
   <div class="meta">العام الدراسي 2025/2026 &nbsp;|&nbsp; ${dateStr}</div>
 </div>
@@ -4385,14 +4536,14 @@ function handleExcelImport(input){
 
 async function downloadTeachersTemplate(){
   const wb=new ExcelJS.Workbook();
-  wb.creator='مدارس ليسيه الحريه'; wb.created=new Date();
+  wb.creator='مدارس ليسيه الحرية'; wb.created=new Date();
   const COLS=7;
   const ws=wb.addWorksheet('المعلمون',{views:[{rightToLeft:true}]});
   xlPageSetup(ws,'landscape',2);
   ws.columns=[{width:32},{width:18},{width:26},{width:14},{width:25},{width:20},{width:14}];
 
   // Title
-  xlTitle(ws,1,'قالب بيانات المعلمين  –  مدارس ليسيه الحريه',COLS,CD,CW,13);
+  xlTitle(ws,1,'قالب بيانات المعلمين  –  مدارس ليسيه الحرية',COLS,CD,CW,13);
   xlTitle(ws,2,'الأسطر التي تحمل نفس الاسم تُجمع تلقائياً كتعيينات للمعلم نفسه',COLS,CNS,CG,9);
   xlHeader(ws,3,['الاسم','الدرجة الوظيفية','نوع النصاب','النصاب الأسبوعي','القسم','المادة','عدد الفصول'],CG);
 
@@ -4513,7 +4664,7 @@ function xlPageSetup(ws,orient='landscape',titleRows=3){
     margins:{left:0.4,right:0.4,top:0.65,bottom:0.65,header:0.3,footer:0.3}
   };
   ws.headerFooter={
-    oddHeader:`&C&"${XF},Bold"&12مدارس ليسيه الحريه  –  إدارة وسط التعليمية – الإسكندرية`,
+    oddHeader:`&C&"${XF},Bold"&12مدارس ليسيه الحرية  –  إدارة وسط التعليمية – الإسكندرية`,
     oddFooter:`&L&8${safeDate}&C&8توزيع الاعباء التدريسية 2026/2027&R&8صفحة &P من &N`
   };
 }
@@ -4548,7 +4699,7 @@ async function exportResultsExcel(){
   const dateStr=new Date().toLocaleDateString('ar-EG');
 
   const wb=new ExcelJS.Workbook();
-  wb.creator='مدارس ليسيه الحريه'; wb.created=new Date();
+  wb.creator='مدارس ليسيه الحرية'; wb.created=new Date();
 
   // ── ورقة 1: توزيع الأعباء ──
   const COLS=10;
@@ -4557,7 +4708,7 @@ async function exportResultsExcel(){
   ws.columns=[{width:22},{width:20},{width:10},{width:12},{width:13},{width:13},{width:10},{width:14},{width:13},{width:16}];
 
   const deptLabel=depts.length===S.departments.length?'جميع الأقسام':depts.join(' | ');
-  xlTitle(ws,1,'مدارس ليسيه الحريه  –  توزيع الأعباء التدريسية',COLS,CD,CW,14);
+  xlTitle(ws,1,'مدارس ليسيه الحرية  –  توزيع الأعباء التدريسية',COLS,CD,CW,14);
   xlTitle(ws,2,deptLabel+'     |     '+dateStr,COLS,CNS,CG,10);
   xlHeader(ws,3,['القسم','المادة','ح/أسبوع','عدد الفصول','فصول مغطاة','فصول غير مغطاة','المطلوب (ح)','الموزع (ح)','الفرق (ح)','الحالة'],CG);
 
@@ -4797,7 +4948,7 @@ async function exportSubjectAggExcel(){
     if(!teachers.length){toast('⚠ لا يوجد معلمون للمواد المختارة');return;}
 
     const wbT=new ExcelJS.Workbook();
-    wbT.creator='مدارس ليسيه الحريه'; wbT.created=new Date();
+    wbT.creator='مدارس ليسيه الحرية'; wbT.created=new Date();
     const BCOLS=6;
     const BHD='FF1a3a5c',BSH='FF2471a3',BBG='FFe8f4fd',TBG='FFd0e8f7';
     const ws=wbT.addWorksheet('تجميع بالمعلم',{views:[{rightToLeft:true,state:'frozen',ySplit:3}]});
@@ -4874,7 +5025,7 @@ async function exportSubjectAggExcel(){
   toast(`⏳ جارٍ تصدير ${activeSubjs.length} مادة…`);
 
   const wb=new ExcelJS.Workbook();
-  wb.creator='مدارس ليسيه الحريه'; wb.created=new Date();
+  wb.creator='مدارس ليسيه الحرية'; wb.created=new Date();
 
   // ورقة فهرس
   const idxWs=wb.addWorksheet('فهرس المواد',{views:[{rightToLeft:true}]});
@@ -5030,7 +5181,7 @@ function exportSubjectAggPDF(){
     @media print{@page{size:A4;margin:12mm}.teacher-block{break-inside:avoid}}
     </style></head><body>
     <div class="rpt-header">
-      <div class="rpt-school">مدارس ليسيه الحريه — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>
+      <div class="rpt-school">مدارس ليسيه الحرية — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>
       <div class="rpt-title">تجميع المعلمين حسب المادة</div>
       <div class="rpt-sub">المواد: <strong>${subjTitle}</strong> | الأقسام: ${deptTitle} | ${dateStr}</div>
       <div class="rpt-stats">
@@ -5042,7 +5193,7 @@ function exportSubjectAggPDF(){
       </div>
     </div>
     ${bodyHtml}
-    <div class="rpt-footer">${dateStr} | نظام توزيع الأعباء — مدارس ليسيه الحريه</div>
+    <div class="rpt-footer">${dateStr} | نظام توزيع الأعباء — مدارس ليسيه الحرية</div>
     <script>document.fonts.ready.then(()=>setTimeout(()=>window.print(),450));<\/script>
     </body></html>`);
     win.document.close();
@@ -5123,7 +5274,7 @@ function exportSubjectAggPDF(){
     @media print{@page{size:A4;margin:12mm}.subj-block{page-break-before:auto}.dept-block{break-inside:avoid}}
     </style></head><body>
     <div class="rpt-header">
-      <div class="rpt-school">مدارس ليسيه الحريه — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>
+      <div class="rpt-school">مدارس ليسيه الحرية — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>
       <div class="rpt-title">تجميع المعلمين حسب المادة</div>
       <div class="rpt-sub">المواد: <strong>${subjTitle}</strong> | الأقسام: ${deptTitle} | ${dateStr}</div>
       <div class="rpt-stats">
@@ -5134,7 +5285,7 @@ function exportSubjectAggPDF(){
       </div>
     </div>
     ${bodyHtml}
-    <div class="rpt-footer">${dateStr} | نظام توزيع الأعباء — مدارس ليسيه الحريه</div>
+    <div class="rpt-footer">${dateStr} | نظام توزيع الأعباء — مدارس ليسيه الحرية</div>
     <script>document.fonts.ready.then(()=>setTimeout(()=>window.print(),450));<\/script>
   </body></html>`);
   win.document.close();
@@ -5465,7 +5616,7 @@ async function exportDeficitExcel(){
   if(!Object.keys(map).length){ toast('لا يوجد عجز للتصدير'); return; }
 
   const wb=new ExcelJS.Workbook();
-  wb.creator='مدارس ليسيه الحريه'; wb.created=new Date();
+  wb.creator='مدارس ليسيه الحرية'; wb.created=new Date();
   const dateStr=new Date().toLocaleDateString('ar-EG');
 
   if(_deficitView === 'teacher'){
@@ -5746,12 +5897,12 @@ function _openPrintWin(title,subtitle,bodyHtml,byTeacher=false){
    +'<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">'
    +'<style>'+baseCss+xtraCss+'</style></head><body>'
    +'<div class="rpt-header">'
-   +'<div class="rpt-school">مدارس ليسيه الحريه — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>'
+   +'<div class="rpt-school">مدارس ليسيه الحرية — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>'
    +'<div class="rpt-title">'+title+'</div>'
    +'<div class="rpt-sub">'+subtitle+'</div>'
    +'</div>'
    +bodyHtml
-   +'<div class="rpt-footer">'+_d+' | نظام توزيع الأعباء — مدارس ليسيه الحريه</div>'
+   +'<div class="rpt-footer">'+_d+' | نظام توزيع الأعباء — مدارس ليسيه الحرية</div>'
    +'<script>document.fonts.ready.then(()=>setTimeout(()=>window.print(),450));<\/script>'
    +'</body></html>');
   win.document.close();
@@ -6031,7 +6182,7 @@ function exportDeficitTeacherReport(){
     @media print{@page{size:A4;margin:12mm}tr{break-inside:avoid;page-break-inside:avoid}}
   </style></head><body>
   <h1>🔴 تقرير العجز التفصيلي للمعلمين</h1>
-  <div class="sub">مدارس ليسيه الحريه – إدارة وسط التعليمية | ${dateStr}</div>
+  <div class="sub">مدارس ليسيه الحرية – إدارة وسط التعليمية | ${dateStr}</div>
   <div class="summary">
     <span>إجمالي معلمين العجز: <strong>${teachers.length}</strong></span>
     <span>إجمالي خانات العجز: <strong>${totalEntries}</strong></span>
@@ -6138,7 +6289,7 @@ function doPrintDeptGrouped(){
     +'<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">'
     +'<style>'+sharedCssD+'</style></head><body>'
     +'<div class="rpt-header">'
-    +'<div class="rpt-school">مدارس ليسيه الحريه — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>'
+    +'<div class="rpt-school">مدارس ليسيه الحرية — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>'
     +'<div class="rpt-title">كشف '+dept+' — مُجمَّع بالمعلم</div>'
     +'<div class="rpt-sub">'+_dD+'</div>'
     +'<div class="rpt-stats">'
@@ -6146,7 +6297,7 @@ function doPrintDeptGrouped(){
     +'<div class="rpt-stat"><b>'+fmtH(totalHrs)+'</b>ح/أسبوع</div>'
     +'</div></div>'
     +tblHtml
-    +'<div class="rpt-footer">'+_dD+' | نظام توزيع الأعباء — مدارس ليسيه الحريه</div>'
+    +'<div class="rpt-footer">'+_dD+' | نظام توزيع الأعباء — مدارس ليسيه الحرية</div>'
     +'<script>document.fonts.ready.then(()=>setTimeout(()=>window.print(),450));<\/script>'
     +'</body></html>');
   win.document.close();
@@ -6478,7 +6629,7 @@ function _secDrop(e){
 async function exportStaffExcel(){
   if(!window.ExcelJS){toast('جارٍ تحميل مكتبة Excel...');return;}
   const wb=new ExcelJS.Workbook();
-  wb.creator='مدارس ليسيه الحريه'; wb.created=new Date();
+  wb.creator='مدارس ليسيه الحرية'; wb.created=new Date();
   const dateStr=new Date().toLocaleDateString('ar-EG');
 
   const CD='FF1a3a5c', CW='FFFFFFFF', CB='FF2471a3', CG='FFe8f4fd', CR='FFb91c1c';
@@ -6567,7 +6718,7 @@ function printStaffReport(){
     +'<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">'
     +'<style>'+sharedCssS+'</style></head><body>'
     +'<div class="rpt-header">'
-    +'<div class="rpt-school">مدارس ليسيه الحريه — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>'
+    +'<div class="rpt-school">مدارس ليسيه الحرية — إدارة وسط التعليمية — الإسكندرية | 2026/2027</div>'
     +'<div class="rpt-title">الأقسام الإدارية</div>'
     +'<div class="rpt-sub">'+(filter?'قسم: '+filter:'جميع الأقسام')+' | '+_dS+'</div>'
     +'<div class="rpt-stats">'
@@ -6575,7 +6726,7 @@ function printStaffReport(){
     +'<div class="rpt-stat"><b>'+totalStaff+'</b>موظف</div>'
     +'</div></div>'
     +body
-    +'<div class="rpt-footer">'+_dS+' | نظام توزيع الأعباء — مدارس ليسيه الحريه</div>'
+    +'<div class="rpt-footer">'+_dS+' | نظام توزيع الأعباء — مدارس ليسيه الحرية</div>'
     +'<script>document.fonts.ready.then(()=>setTimeout(()=>window.print(),450));<\/script>'
     +'</body></html>');
   win.document.close();
@@ -7154,7 +7305,7 @@ async function exportBudgetExcel(){
   const data=_buildBudgetData();
   if(!data.length){toast('لا توجد بيانات');return;}
   toast('⏳ جارٍ إنشاء Excel...');
-  const wb=new ExcelJS.Workbook(); wb.creator='مدارس ليسيه الحريه'; wb.created=new Date();
+  const wb=new ExcelJS.Workbook(); wb.creator='مدارس ليسيه الحرية'; wb.created=new Date();
   const dateStr=new Date().toLocaleDateString('ar-EG');
   // ألوان محلية (مستقلة عن scope الدوال الأخرى)
   const _CW='FFFFFFFF',_CD='FF0d1b2a',_BH='FF1a3a5c',_BY='FFfefce8';
