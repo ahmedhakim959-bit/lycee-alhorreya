@@ -581,6 +581,14 @@ input:focus,select:focus,textarea:focus,.chips-wrap:focus-within{border-color:va
 .tbl tr:hover td{background:var(--c-soft);}
 .toast{background:var(--ink);border-radius:999px;}
 
+/* عناصر كانت مكتوبة أبيض على رأس غامق: بعد ما الرأس بقى أبيض تتقري بالأسود */
+:is(.card-head,.modal-head,.dept-head,.tc-head) :is([style*="color:#fff"],[style*="color: #fff"],[style*="color:white"],[style*="color:rgba(255,255,255"],[style*="color: rgb(255, 255, 255)"],[style*="color: rgba(255, 255, 255"]):not([style*="background:#"]):not([style*="background: #"]):not([style*="background:var"]):not([style*="gradient"]){
+  color:var(--ink) !important;border-color:var(--cream) !important;background:#fff !important;}
+:is(.card-head,.modal-head,.dept-head,.tc-head) :is(button,select,input)[style*="rgba(255,255,255"]:not([style*="background:#"]):not([style*="gradient"]){
+  color:var(--ink) !important;border:1px solid var(--cream) !important;background:#fff !important;border-radius:999px !important;}
+.card-head [style*="opacity"]{opacity:1 !important;}
+#saViewBySubjBtn,#saViewByTeachBtn{background:#fff !important;color:var(--c-mute) !important;}
+#saViewBySubjBtn.on,#saViewByTeachBtn.on{background:var(--ink) !important;color:#fff !important;}
 /* لوحة التحكم: رقم جنب أيقونة */
 .dash-grid{grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;}
 .dash-card{display:grid;grid-template-columns:36px 1fr;grid-template-rows:auto auto;column-gap:12px;align-items:center;
@@ -608,7 +616,8 @@ input:focus,select:focus,textarea:focus,.chips-wrap:focus-within{border-color:va
   .mobile-bottom-nav .mbn-btn{color:var(--c-faint);border-radius:16px;padding:6px 2px;border:none;background:none;}
   .mobile-bottom-nav .mbn-btn .ic{width:21px;height:21px;}
   .mobile-bottom-nav .mbn-btn span{color:var(--c-mute);font-size:.64rem;}
-  .mobile-bottom-nav .mbn-btn.active{background:var(--c-green-bg);color:var(--c-green);}
+  .mobile-bottom-nav .mbn-btn.active{background:var(--c-green-bg);color:#007a5e;}
+  .mobile-bottom-nav .mbn-btn.active .ic{stroke-width:2.2;color:#007a5e;}
   .mobile-bottom-nav .mbn-btn.active span{color:var(--ink);font-weight:700;}
   .dash-grid{grid-template-columns:1fr 1fr;}
 }
@@ -864,7 +873,7 @@ input:focus,select:focus,textarea:focus,.chips-wrap:focus-within{border-color:va
       <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
         <!-- ① أزرار تبديل العرض — في الرأس دائماً مرئية -->
         <div style="display:flex;border-radius:8px;overflow:hidden;border:2px solid rgba(255,255,255,.4)">
-          <button id="saViewBySubjBtn" onclick="setSAView('subject')"
+          <button id="saViewBySubjBtn" class="on" onclick="setSAView('subject')"
             style="padding:7px 14px;font-family:Cairo,sans-serif;font-size:.82rem;font-weight:700;
                    cursor:pointer;border:none;background:rgba(255,255,255,.9);color:var(--blue);transition:all .2s">
             📚 بالمادة
@@ -2875,6 +2884,7 @@ function setSAView(mode){
     // بالمعلم محدد
     bt.style.background = mode==='teacher' ? 'rgba(255,255,255,.9)' : 'rgba(255,255,255,.15)';
     bt.style.color      = mode==='teacher' ? 'var(--blue)'           : '#fff';
+    bs.classList.toggle('on',mode==='subject'); bt.classList.toggle('on',mode==='teacher');
   }
   buildSubjectAgg();
 }
